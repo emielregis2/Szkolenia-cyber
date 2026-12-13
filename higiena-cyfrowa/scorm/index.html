@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Higiena cyfrowa w ACTION</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="topbar-title">Higiena cyfrowa w ACTION</div>
+        <div class="topbar-sub">Action SA · zasady bezpiecznej pracy na stanowisku</div>
+      </div>
+      <div class="topbar-progress-text" id="progressText">Ekran 1 z 23</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="stepper-wrap">
+    <div class="stepper" id="stepper"></div>
+  </div>
+
+  <div class="main">
+    <div id="content"></div>
+  </div>
+
+  <div class="bottom-nav" id="bottomNav">
+    <div class="bottom-nav-inner">
+      <button class="btn btn-secondary" id="prevBtn">Wstecz</button>
+      <button class="btn btn-primary" id="nextBtn">Dalej</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/scorm-api.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/icons-extra.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
