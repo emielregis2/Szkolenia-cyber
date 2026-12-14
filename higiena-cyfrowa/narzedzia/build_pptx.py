@@ -43,13 +43,19 @@ notes = []
 for s in scr:
     sid = s.get('id')
     if s['kind'] in ('test', 'result'): break
-    if sid in ('s01b', 's04', 's05', 's07', 's10', 's17b', 's18'):
+    if sid in ('s01b', 's04', 's05', 's07', 's10', 's16b', 's17b', 's18'):
         notes.append(gen_notes(s))
     else:
         # pozycja w starej prezentacji: ekrany przed testem bez nowych
-        old_ids = [i for i in ids if i not in ('s01b', 's17b')]
+        old_ids = [i for i in ids if i not in ('s01b', 's16b', 's17b')]
         notes.append(old_notes[old_ids.index(sid)])
-notes += old_notes[19:]  # 12 pytań + wynik
+NQ = len(C['test']['questions']); MN = C['test']['minCorrect']
+for qi, q in enumerate(C['test']['questions']):
+    L = [f"Test, pytanie {qi+1} z {NQ}", "", q['q']]
+    for oi, o in enumerate(q['options']):
+        L.append(f"{'ABCDE'[oi]}) {o}" + (" [poprawna]" if oi == q['correct'] else ""))
+    notes.append('\n'.join(L))
+notes.append(old_notes[-1].replace('10 z 12', f'{MN} z {NQ}'))  # wynik
 
 files = sorted(glob.glob(shots + '/*.png'))
 assert len(files) == len(notes), (len(files), len(notes))

@@ -20,7 +20,7 @@ const Content = {
  },
  "result": {
   "passText": "Gratulacje, szkolenie zostało zaliczone. Platforma Dolineo zarejestrowała ukończenie kursu i wynik testu.",
-  "failText": "Próg zaliczenia to 80% (10 z 12 pytań). Przejrzyj odpowiedzi i podejdź do testu jeszcze raz."
+  "failText": "Próg zaliczenia to 80% (11 z 13 pytań). Przejrzyj odpowiedzi i podejdź do testu jeszcze raz."
  },
  "screens": [
   {
@@ -43,16 +43,16 @@ const Content = {
      "czas szkolenia"
     ],
     [
-     "18",
+     "19",
      "tematów"
     ],
     [
-     "12",
+     "13",
      "pytań testu"
     ],
     [
      "80%",
-     "próg zaliczenia (10/12)"
+     "próg zaliczenia (11/13)"
     ]
    ],
    "dataInfo": {
@@ -710,6 +710,47 @@ const Content = {
   },
   {
    "kind": "content",
+   "group": "2",
+   "id": "s16b",
+   "eyebrow": "Część 2 z 3 · Najczęstsze ataki w Polsce",
+   "title": "Handlowcy, zakupy i finanse: trzy zasady",
+   "icon": "verify",
+   "lead": "Atakujący podszywają się pod dostawcę i podmieniają numer rachunku. Jeśli rozmawiasz z kontrahentami albo zlecasz płatności, trzymaj się trzech zasad.",
+   "blocks": [
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Nie używaj komunikatorów do dokumentów i płatności",
+       "t": "WeChat, WhatsApp, Telegram i podobne łatwo przejąć, a spółka nie ma w nich logów ani kontroli. Pierwszy kontakt jest możliwy, ale dokumenty, faktury i dane do płatności wymieniasz tylko kanałem firmowym"
+      },
+      {
+       "h": "Nie działaj pod presją czasu",
+       "t": "Termin płatności, podwyżka ceny od następnego miesiąca, „okno produkcyjne”: pośpiech to klasyczny sygnał oszustwa. Termin handlowy nie skraca weryfikacji, a nacisk jest powodem, by sprawdzić dokładniej"
+      },
+      {
+       "h": "Każdą zmianę potwierdź innym kanałem",
+       "t": "Nowy lub zmieniony numer rachunku, dane firmy czy adres e-mail potwierdzasz kanałem innym niż ten, którym przyszła wiadomość, np. telefonem na numer ze strony firmy lub z dawnej umowy. Nigdy na numer z samej wiadomości, bo skrzynka kontrahenta mogła zostać przejęta"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "warn",
+     "label": "Sygnały ostrzegawcze",
+     "text": "Zmiana rachunku po nieudanej płatności. Rachunek w innym kraju niż siedziba kontrahenta. Nowy „pośrednik” albo „lokalny agent”. Brak numeru VAT lub e-maila w dokumentach firmy. Faktura, potwierdzenie i dane banku z tego samego kanału: ich zgodność nie dowodzi, że są prawdziwe."
+    },
+    {
+     "t": "callout",
+     "kind": "take",
+     "label": "Płatność wróciła albo bank ją zablokował?",
+     "text": "Nie ponawiaj jej z innego banku. Wstrzymaj kolejne płatności i zgłoś sprawę na wlamy@action.pl."
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "kind": "content",
    "group": "3",
    "eyebrow": "Część 3 z 3 · Statystyki CERT Polska",
    "title": "Statystyki CERT Polska za 2025 rok",
@@ -835,9 +876,10 @@ const Content = {
     "Blokuję ekran (Win + L), chronię hasło i kod MFA",
     "Wewnętrzna poczta w Action SA jest chroniona automatycznie, a to, co wysyłam na zewnątrz, szyfruję i podaję hasło innym kanałem niż e-mail",
     "Nie wklejam danych firmy ani danych osobowych do AI",
+    "Nie używam komunikatorów do dokumentów i płatności, nie działam pod presją czasu, a każdą zmianę rachunku potwierdzam innym kanałem",
     "Przy wątpliwości: nie klikam, weryfikuję innym kanałem i zgłaszam na wlamy@action.pl",
     "Zdarzenia z danymi osobowymi zgłaszam na rodo@action.pl",
-    "Przejdź do testu (próg zaliczenia: 80%, czyli 10 z 12 pytań)"
+    "Przejdź do testu (próg zaliczenia: 80%, czyli 11 z 13 pytań)"
    ],
    "id": "s18"
   },
@@ -854,9 +896,9 @@ const Content = {
  ],
  "test": {
   "title": "Test sprawdzający wiedzę",
-  "intro": "12 pytań jednokrotnego wyboru. Próg zaliczenia: 80% (co najmniej 10 z 12 poprawnych odpowiedzi).",
+  "intro": "13 pytań jednokrotnego wyboru. Próg zaliczenia: 80% (co najmniej 11 z 13 poprawnych odpowiedzi).",
   "passThreshold": 0.8,
-  "minCorrect": 10,
+  "minCorrect": 11,
   "questions": [
    {
     "q": "Odchodzisz od komputera na pięć minut, żeby zrobić kawę. Co robisz?",
@@ -986,6 +1028,17 @@ const Content = {
      "Tak, jeśli sam to naprawię",
      "Nie. Zgłaszasz od razu, bo liczy się czas, a za zgłoszenie w dobrej wierze nie ma konsekwencji",
      "Tak, jeśli to był tylko jeden link"
+    ],
+    "correct": 2,
+    "basis": ""
+   },
+   {
+    "q": "Dostawca z zagranicy pisze na komunikatorze, że od jutra zmienia numer rachunku, bo inaczej cena wzrośnie. Co robisz?",
+    "options": [
+     "Zmieniam rachunek w systemie, żeby nie stracić dobrej ceny",
+     "Proszę o fakturę z nowym rachunkiem w tym samym czacie",
+     "Nie zmieniam rachunku. Potwierdzam zmianę telefonem na numer ze strony firmy lub z umowy i zgłaszam próbę na wlamy@action.pl",
+     "Odpisuję w tym samym czacie z prośbą o potwierdzenie zmiany"
     ],
     "correct": 2,
     "basis": ""
